@@ -75,7 +75,7 @@ export default function ServicesPage() {
       {/* Background pattern */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <Image
-          src="/images/background.png"
+          src="/images/servicespage/services-bg.png"
           alt="Background"
           fill
           priority
@@ -83,7 +83,7 @@ export default function ServicesPage() {
         />
       </div>
 
-      <div className="relative z-10 pt-24">
+      <div className="relative z-10 pt-24 pb-12">
         <div className="container mx-auto px-4 max-w-5xl">
           {!isLoggedIn ? (
             // Login Form

@@ -5,7 +5,7 @@ export default function AboutPage() {
   return (
     <>
       {/* Hero Section */}
-      <section className="relative w-full bg-[#00418d] text-white relative overflow-hidden pt-24">
+      <section className="relative w-full bg-[#00418d] text-white overflow-hidden pt-20 md:pt-24">
         <video
           className="absolute top-0 left-0 w-full h-full object-cover z-0"
           autoPlay
@@ -16,7 +16,7 @@ export default function AboutPage() {
           <source src="/images/homepage/banner_video.mp4" type="video/mp4" />
           Your browser does not support the video tag.
         </video>
-        <div className="max-w-7xl mx-auto px-6 py-16 relative z-10">
+        <div className="max-w-7xl mx-auto px-6 py-12 md:py-16 relative z-10">
           <h1 className="text-4xl md:text-5xl font-bold text-center mb-6">
             ELEVATE YOUR BUSINESS
           </h1>
@@ -55,7 +55,7 @@ export default function AboutPage() {
           <div className="group bg-white hover:bg-[#00418d] transition-colors duration-300 motion-reduce:transition-none p-6 rounded-lg shadow-lg flex flex-col items-center text-center h-full">
             <Image
               src="/images/aboutpage/eye.gif"
-              alt="Eye-if"
+              alt="Our Vision"
               width={200}
               height={200}
               className="w-auto h-auto max-h-32 object-contain mb-4"
@@ -72,7 +72,7 @@ export default function AboutPage() {
           <div className="group bg-white hover:bg-[#00418d] transition-colors duration-300 motion-reduce:transition-none p-6 rounded-lg shadow-lg flex flex-col items-center text-center h-full">
             <Image
               src="/images/aboutpage/mission.gif"
-              alt="Eye-if"
+              alt="Our Mission"
               width={200}
               height={200}
               className="w-auto h-auto max-h-32 object-contain mb-4"
@@ -90,7 +90,7 @@ export default function AboutPage() {
           <div className="group bg-white hover:bg-[#00418d] transition-colors duration-300 motion-reduce:transition-none p-6 rounded-lg shadow-lg flex flex-col items-center text-center h-full">
             <Image
               src="/images/aboutpage/purpose.gif"
-              alt="Eye-if"
+              alt="Our Purpose"
               width={200}
               height={200}
               className="w-auto h-auto max-h-32 object-contain mb-4"
@@ -108,20 +108,20 @@ export default function AboutPage() {
       </section>
 
       {/* About Section */}
-      <section className="w-full bg-white py-12">
+      <section className="w-full bg-white py-8">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col md:flex-row gap-8 items-center">
             <div className="w-full md:w-1/2">
-              <h2 className="text-3xl md:text-4xl font-bold text-[#00418d] mb-6">
-                Who We Are ?
+              <h2 className="text-3xl md:text-4xl font-bold text-[#00418d] mb-4">
+                Who We Are?
               </h2>
-              <p className="text-[#272727] mb-6">
+              <p className="text-[#272727] mb-4">
                 We are your partner in skill assessment. Our expertise lies in
                 assessing skill levels in people and quantifying them...
               </p>
-              <p className="text-sm text-[#272727] mb-4">
-                "SkillKwiz has a single purpose and that is to create
-                stakeholder value..."
+              <p className="text-sm text-[#272727] mb-3">
+                &ldquo;SkillKwiz has a single purpose and that is to create
+                stakeholder value...&rdquo;
               </p>
               <p className="text-sm text-[#272727]">
                 -Venugopal B A<br />
@@ -157,15 +157,15 @@ export default function AboutPage() {
       </section>
 
       {/* CEO Section */}
-      <section className="w-full bg-white py-12">
+      <section className="w-full bg-white py-8">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col md:flex-row gap-8 items-start">
             <div className="w-full md:w-1/3">
               <div className="relative">
                 <div className="bg-[#f73e5d] p-4">
                   <Image
-                    src="/images/aboutpage/Venugopal.png?height=300&width=300"
-                    alt="CEO"
+                    src="/images/aboutpage/Venugopal.png"
+                    alt="Venugopal B A, CEO of SkillKwiz"
                     width={300}
                     height={300}
                     className="w-full h-auto"
@@ -177,7 +177,7 @@ export default function AboutPage() {
               </div>
             </div>
             <div className="w-full md:w-2/3">
-              <p className="text-[#272727] mb-6">
+              <p className="text-[#272727] mb-4">
                 Venugopal B A, a veteran leader in the IT industry with
                 experience spanning 24 years in senior leadership roles, has
                 chosen to take on the mantle of leading SkillKwiz. His
@@ -197,7 +197,7 @@ export default function AboutPage() {
       </section>
 
       {/* Video Section */}
-      <section className="w-full bg-white py-12">
+      <section className="w-full bg-white py-8 pb-12">
         <div className="max-w-7xl mx-auto px-6">
           <div className="relative">
             <video

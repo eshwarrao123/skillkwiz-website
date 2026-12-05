@@ -44,7 +44,7 @@ export default function WhyChooseSection() {
           Why Choose{" "}
           <span className="text-white">
             Skill<span className="text-[#f73e5d]">Kwiz</span>
-          </span>{" "}
+          </span>
           ?
         </h2>
         <p className="text-center max-w-3xl mx-auto mb-10 md:mb-12 text-sm">

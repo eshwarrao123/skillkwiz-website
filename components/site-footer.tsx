@@ -21,11 +21,17 @@ export default function Footer() {
               innovative assessment solutions and best-in-class support.
             </p>
             <div className="text-sm">
-              <a href="/contact" className="hover:underline">
+              <a
+                href="mailto:info@skillkwiz.com?subject=General%20Inquiry"
+                className="hover:underline"
+              >
                 Contact
               </a>
               <span className="mx-2">|</span>
-              <a href="/sales" className="hover:underline">
+              <a
+                href="mailto:info@skillkwiz.com?subject=Sales%20Inquiry"
+                className="hover:underline"
+              >
                 Sales
               </a>
             </div>
@@ -36,35 +42,30 @@ export default function Footer() {
             <h3 className="text-lg font-semibold mb-4">Quick Links</h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <a href="/" className="hover:underline">
+                <Link href="/" className="hover:underline">
                   Home
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/about" className="hover:underline">
+                <Link href="/about" className="hover:underline">
                   About Us
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/services" className="hover:underline">
+                <Link href="/services" className="hover:underline">
                   Services
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/resources" className="hover:underline">
-                  Resources
-                </a>
-              </li>
-              <li>
-                <a href="/investors" className="hover:underline">
-                  Investors
-                </a>
+                <Link href="/blog" className="hover:underline">
+                  Resources &amp; Blog
+                </Link>
               </li>
             </ul>
           </div>
 
           {/* Contact Info Column */}
-          <div>
+          <div id="contact-info">
             <h3 className="text-lg font-semibold mb-4">Contact Info</h3>
             <div className="space-y-2 text-sm">
               <p>
@@ -91,7 +92,7 @@ export default function Footer() {
       {/* Copyright Bar */}
       <div className="border-t border-blue-700">
         <div className="max-w-7xl mx-auto px-6 py-4 text-sm text-center">
-          Copyright © 2025
+          Copyright © 2026 SkillKwiz
         </div>
       </div>
     </footer>

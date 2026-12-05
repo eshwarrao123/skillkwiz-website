@@ -56,9 +56,9 @@ export default function BlogPage() {
     },
     {
       img: "/images/blogpage/1.png",
-      alt: "Career boost",
-      tag: "Trends to Watch in 2025",
-      title: "5 Essential Skills to Boost Your Career in 2025",
+      alt: "Continuous upskilling",
+      tag: "Workplace Growth",
+      title: "Building Future-Ready Teams Through Skill Validation",
     },
     {
       img: "/images/blogpage/4.png",
@@ -77,19 +77,19 @@ export default function BlogPage() {
   return (
     <>
       {/* Hero Section */}
-      <section className="w-full bg-white py-12 pt-24">
+      <section className="w-full bg-white py-10 pt-24">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="mb-16">
-            <h1 className="text-3xl font-bold text-center mb-4">
+          <div className="mb-12">
+            <h1 className="text-3xl font-bold text-center mb-3">
               Mastering Knowledge &amp; Growth
             </h1>
-            <p className="text-center max-w-3xl mx-auto mb-8">
+            <p className="text-center max-w-3xl mx-auto mb-6 text-slate-700">
               In a world of constant change, continuous learning is the key to
-              success...
+              success.
             </p>
 
             {/* Indicators */}
-            <div className="flex justify-center gap-2 mb-10">
+            <div className="flex justify-center gap-2 mb-8">
               {blogPosts.map((_, index) => (
                 <div key={index} className={indicatorClasses(index)} />
               ))}
@@ -102,20 +102,22 @@ export default function BlogPage() {
                   key={post.downloadName}
                   href={post.downloadHref}
                   download={post.downloadName}
-                  className="flex flex-col group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00418d] rounded-lg"
+                  className="flex flex-col justify-between group cursor-pointer p-3 rounded-xl border border-slate-100 hover:shadow-md transition-shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00418d]"
                   onMouseEnter={() => setHoveredIndex(index)}
                   onMouseLeave={() => setHoveredIndex(null)}
                 >
-                  <div className="relative mb-4 overflow-hidden rounded-lg">
-                    <Image
-                      src={post.img}
-                      alt={post.title}
-                      width={380}
-                      height={240}
-                      className="w-full h-auto object-cover"
-                    />
+                  <div>
+                    <div className="relative aspect-[16/10] mb-4 overflow-hidden rounded-lg">
+                      <Image
+                        src={post.img}
+                        alt={post.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover"
+                      />
+                    </div>
+                    <h2 className="text-lg font-bold mb-2">{post.title}</h2>
                   </div>
-                  <h2 className="text-lg font-bold mb-1">{post.title}</h2>
                   <p className="text-sm text-[#00418d] font-medium inline-flex items-center gap-1.5 group-hover:underline">
                     <span>{post.subtitle}</span>
                     <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -127,26 +129,28 @@ export default function BlogPage() {
           </div>
 
           {/* Secondary Blog Posts */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
             {/* Blog Post 4 */}
             <a
               href="/downloads/skillkwiz-sample-career-learning-guide.pdf"
               download="skillkwiz-sample-career-learning-guide.pdf"
-              className="flex flex-col h-full group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00418d] rounded-lg"
+              className="flex flex-col justify-between h-full group cursor-pointer p-3 rounded-xl border border-slate-100 hover:shadow-md transition-shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00418d]"
             >
-              <div className="relative h-60 mb-4 overflow-hidden rounded-lg">
-                <Image
-                  src="/images/blogpage/4.png"
-                  alt="Tech skills"
-                  width={580}
-                  height={240}
-                  className="w-full h-full object-cover"
-                />
+              <div>
+                <div className="relative aspect-[16/9] mb-4 overflow-hidden rounded-lg">
+                  <Image
+                    src="/images/blogpage/4.png"
+                    alt="Tech skills"
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover"
+                  />
+                </div>
+                <h3 className="text-xl font-bold mb-2 group-hover:text-[#00418d] transition-colors">
+                  Top 10 Tech Skills That Can Land You a High-Paying Job
+                </h3>
               </div>
-              <h3 className="text-xl font-bold mb-2 group-hover:text-[#00418d] transition-colors">
-                Top 10 Tech Skills That Can Land You a High-Paying Job
-              </h3>
-              <p className="text-sm text-[#00418d] font-medium mb-4 inline-flex items-center gap-1.5 group-hover:underline">
+              <p className="text-sm text-[#00418d] font-medium inline-flex items-center gap-1.5 group-hover:underline">
                 <span>Why Tech Skills Are Essential in 2025</span>
                 <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               </p>
@@ -156,21 +160,23 @@ export default function BlogPage() {
             <a
               href="/downloads/skillkwiz-sample-career-learning-guide.pdf"
               download="skillkwiz-sample-career-learning-guide.pdf"
-              className="flex flex-col h-full group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00418d] rounded-lg"
+              className="flex flex-col justify-between h-full group cursor-pointer p-3 rounded-xl border border-slate-100 hover:shadow-md transition-shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00418d]"
             >
-              <div className="relative h-60 mb-4 overflow-hidden rounded-lg">
-                <Image
-                  src="/images/blogpage/5.png"
-                  alt="Learning motivation"
-                  width={580}
-                  height={240}
-                  className="w-full h-full object-cover"
-                />
+              <div>
+                <div className="relative aspect-[16/9] mb-4 overflow-hidden rounded-lg">
+                  <Image
+                    src="/images/blogpage/5.png"
+                    alt="Learning motivation"
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover"
+                  />
+                </div>
+                <h3 className="text-xl font-bold mb-2 group-hover:text-[#00418d] transition-colors">
+                  How to Stay Motivated While Learning New Skills
+                </h3>
               </div>
-              <h3 className="text-xl font-bold mb-2 group-hover:text-[#00418d] transition-colors">
-                How to Stay Motivated While Learning New Skills
-              </h3>
-              <p className="text-sm text-[#00418d] font-medium mb-4 inline-flex items-center gap-1.5 group-hover:underline">
+              <p className="text-sm text-[#00418d] font-medium inline-flex items-center gap-1.5 group-hover:underline">
                 <span>Why Motivation Is Key to Skill Development</span>
                 <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               </p>
@@ -178,24 +184,24 @@ export default function BlogPage() {
           </div>
 
           {/* Knowledge Articles */}
-          <div className="mb-16">
-            <h2 className="text-3xl font-bold mb-6">
+          <div className="mb-8">
+            <h2 className="text-3xl font-bold mb-4">
               Mastering Knowledge &amp; Growth
             </h2>
-            <p className="max-w-4xl mb-12">
+            <p className="max-w-4xl mb-8 text-slate-700">
               Knowledge is the foundation of growth. Embrace new ideas, sharpen
               your skills, and stay inspired with insights that empower you to
               achieve more in both your personal and professional journey.
             </p>
 
             {/* Knowledge Articles */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {knowledgeArticles.map((article, index) => (
                 <a
                   key={`${article.title}-${index}`}
                   href="/downloads/skillkwiz-sample-career-learning-guide.pdf"
                   download="skillkwiz-sample-career-learning-guide.pdf"
-                  className="flex gap-4 mb-6 group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00418d] rounded-lg"
+                  className="flex items-center gap-4 p-3 rounded-lg border border-slate-100 hover:bg-slate-50 transition-colors group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00418d]"
                 >
                   <div className="w-24 h-24 flex-shrink-0 overflow-hidden rounded">
                     <Image
