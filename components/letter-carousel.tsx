@@ -1,152 +1,216 @@
 "use client";
-import { useState, useEffect } from "react";
+
+import { useState, useEffect, useCallback, type KeyboardEvent, type FocusEvent } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 
 interface CarouselSlide {
-  letters: string[];
+  id: string;
   title: string;
   description: string;
   backgroundImage: string;
+  titleAlign: "left" | "center";
 }
+
+const slides: CarouselSlide[] = [
+  {
+    id: "skill-assessment",
+    title: "Skill Assessment",
+    description: "Evaluate your knowledge with our comprehensive skill tests",
+    backgroundImage: "/images/homepage/Carousel/Drivers License.jpg",
+    titleAlign: "left",
+  },
+  {
+    id: "quiz-excellence",
+    title: "Quiz Excellence",
+    description: "Interactive quizzes designed by industry experts",
+    backgroundImage: "/images/homepage/Carousel/Pick - Laptop.jpg",
+    titleAlign: "left",
+  },
+  {
+    id: "learning-journey",
+    title: "Learning Journey",
+    description: "Continuous improvement through personalized feedback",
+    backgroundImage: "/images/homepage/Carousel/Secure Center.jpg",
+    titleAlign: "left",
+  },
+  {
+    id: "hiring-simplified",
+    title: "Hiring Simplified",
+    description: "Connect verified skills with the right opportunities",
+    backgroundImage: "/images/homepage/Carousel/Skill Library.jpg",
+    titleAlign: "center",
+  },
+];
+
+const AUTO_ADVANCE_MS = 5000;
 
 export default function LetterCarousel() {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [isAnimating, setIsAnimating] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
-  const slides: CarouselSlide[] = [
-    {
-      letters: ["S", "K", "I", "L", "L"],
-      title: "Skill Assessment",
-      description: "Evaluate your knowledge with our comprehensive skill tests",
-      backgroundImage: "/images/homepage/Carousel/Drivers License.jpg",
-    },
-    {
-      letters: ["Q", "U", "I", "Z"],
-      title: "Quiz Excellence",
-      description: "Interactive quizzes designed by industry experts",
-      backgroundImage: "/images/homepage/Carousel/Pick - Laptop.jpg",
-    },
-    {
-      letters: ["L", "E", "A", "R", "N"],
-      title: "Learning Journey",
-      description: "Continuous improvement through personalized feedback",
-      backgroundImage: "/images/homepage/Carousel/Secure Center.jpg",
-    },
-    {
-      letters: ["H", "I", "R", "E"],
-      title: "Hiring Simplified",
-      description: "Connect verified skills with the right opportunities",
-      backgroundImage: "/images/homepage/Carousel/Skill Library.jpg",
-    },
-  ];
+  const nextSlide = useCallback(() => {
+    setCurrentSlide((prev) => (prev + 1) % slides.length);
+  }, []);
 
-  const nextSlide = () => {
-    if (!isAnimating) {
-      setIsAnimating(true);
-      setCurrentSlide((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
-      setTimeout(() => setIsAnimating(false), 500);
-    }
-  };
+  const prevSlide = useCallback(() => {
+    setCurrentSlide((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
+  }, []);
 
-  const prevSlide = () => {
-    if (!isAnimating) {
-      setIsAnimating(true);
-      setCurrentSlide((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
-      setTimeout(() => setIsAnimating(false), 500);
-    }
-  };
+  const goToSlide = useCallback((index: number) => {
+    setCurrentSlide(index);
+  }, []);
 
   useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = () => setPrefersReducedMotion(mediaQuery.matches);
+    updatePreference();
+
+    mediaQuery.addEventListener("change", updatePreference);
+    return () => {
+      mediaQuery.removeEventListener("change", updatePreference);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (isPaused || prefersReducedMotion) {
+      return;
+    }
+
     const interval = setInterval(() => {
-      nextSlide();
-    }, 5000);
+      setCurrentSlide((prev) => (prev + 1) % slides.length);
+    }, AUTO_ADVANCE_MS);
 
     return () => clearInterval(interval);
-  }, [currentSlide, isAnimating]);
+  }, [isPaused, prefersReducedMotion]);
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      prevSlide();
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      nextSlide();
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      goToSlide(0);
+    } else if (event.key === "End") {
+      event.preventDefault();
+      goToSlide(slides.length - 1);
+    }
+  };
+
+  const handleBlurCapture = (event: FocusEvent<HTMLElement>) => {
+    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+      setIsPaused(false);
+    }
+  };
 
   return (
-    <div className="max-w-7xl mx-auto px-6">
-      <div className="relative overflow-hidden rounded-xl bg-white shadow-lg">
-        <div className="relative h-[300px] w-full">
-          {slides.map((slide, index) => (
+    <section
+      aria-roledescription="carousel"
+      aria-label="SkillKwiz Featured Highlights"
+      tabIndex={0}
+      onKeyDown={handleKeyDown}
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocusCapture={() => setIsPaused(true)}
+      onBlurCapture={handleBlurCapture}
+      className="relative w-full overflow-hidden bg-white border-b border-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#00418d]"
+    >
+      <div className="relative w-full h-[400px] sm:h-[460px] md:h-[540px] lg:h-[620px] xl:h-[680px]">
+        {slides.map((slide, index) => {
+          const isActive = index === currentSlide;
+          const isBefore = index < currentSlide;
+          const HeadingTag = isActive ? "h1" : "h2";
+
+          return (
             <div
-              key={index}
-              className={`absolute inset-0 w-full h-full transition-all duration-500 ease-in-out ${
-                index === currentSlide
-                  ? "opacity-100 translate-x-0"
-                  : index < currentSlide
-                  ? "opacity-0 -translate-x-full"
-                  : "opacity-0 translate-x-full"
+              key={slide.id}
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${index + 1} of ${slides.length}: ${slide.title}`}
+              aria-hidden={!isActive}
+              className={`absolute inset-0 w-full h-full transition-all duration-500 ease-in-out motion-reduce:transition-none ${
+                isActive
+                  ? "opacity-100 translate-x-0 z-10 pointer-events-auto"
+                  : isBefore
+                    ? "opacity-0 -translate-x-full motion-reduce:translate-x-0 z-0 pointer-events-none"
+                    : "opacity-0 translate-x-full motion-reduce:translate-x-0 z-0 pointer-events-none"
               }`}
             >
-              {/* Background Image with Overlay */}
-              <div className="absolute inset-0 z-0">
-                <Image
-                  src={slide.backgroundImage || "/placeholder.svg"}
-                  alt={`${slide.title} background`}
-                  fill
-                  className="object-cover"
-                  priority={index === 0}
-                />
-                <div className="absolute inset-0 bg-black/30 backdrop-blur-[2px]"></div>
-              </div>
-
-              <div className="flex flex-col h-full relative z-10">
-                {/* Letters row */}
-                <div className="flex justify-center items-center py-8 gap-4">
-                  {slide.letters.map((letter, letterIndex) => (
-                    <div
-                      key={letterIndex}
-                      className="w-16 h-16 md:w-20 md:h-20 flex items-center justify-center bg-gradient-to-br from-[#00418d] to-[#0066cc] text-white text-3xl md:text-4xl font-bold rounded-lg shadow-md transform hover:scale-110 transition-transform"
-                    >
-                      {letter}
-                    </div>
-                  ))}
+              <div className="flex flex-col h-full max-w-7xl mx-auto pt-20 sm:pt-24 md:pt-28 pb-12 px-12 sm:px-14 md:px-16">
+                {/* Slide Title */}
+                <div
+                  className={`shrink-0 mb-3 sm:mb-4 ${
+                    slide.titleAlign === "center" ? "text-center" : "text-left"
+                  }`}
+                >
+                  <HeadingTag className="inline-block text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold leading-tight bg-gradient-to-r from-[#00418d] via-[#2563eb] to-[#eab308] bg-clip-text text-transparent">
+                    {slide.title}
+                  </HeadingTag>
+                  <p
+                    className={`mt-1.5 text-xs sm:text-sm md:text-base text-[#335f92] font-medium max-w-xl ${
+                      slide.titleAlign === "center" ? "mx-auto" : ""
+                    }`}
+                  >
+                    {slide.description}
+                  </p>
                 </div>
 
-                {/* Content */}
-                <div className="text-center px-6 py-4">
-                  <h3 className="text-2xl font-bold text-white mb-2">
-                    {slide.title}
-                  </h3>
-                  <p className="text-white/90">{slide.description}</p>
+                {/* Slide Illustration */}
+                <div className="relative flex-1 w-full min-h-0">
+                  <Image
+                    src={slide.backgroundImage}
+                    alt={slide.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 1280px"
+                    className="object-contain object-center"
+                    priority={index === 0}
+                  />
                 </div>
               </div>
             </div>
-          ))}
-        </div>
-
-        {/* Navigation buttons */}
-        <button
-          onClick={prevSlide}
-          className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow-md z-10"
-          aria-label="Previous slide"
-        >
-          <ChevronLeft className="h-6 w-6 text-[#00418d]" />
-        </button>
-        <button
-          onClick={nextSlide}
-          className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow-md z-10"
-          aria-label="Next slide"
-        >
-          <ChevronRight className="h-6 w-6 text-[#00418d]" />
-        </button>
-
-        {/* Indicators */}
-        <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-2 z-10">
-          {slides.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => setCurrentSlide(index)}
-              className={`w-2.5 h-2.5 rounded-full transition-all ${
-                index === currentSlide ? "bg-[#f73e5d] w-8" : "bg-white/70"
-              }`}
-              aria-label={`Go to slide ${index + 1}`}
-            />
-          ))}
-        </div>
+          );
+        })}
       </div>
-    </div>
+
+      {/* Navigation buttons */}
+      <button
+        type="button"
+        onClick={prevSlide}
+        className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white p-2 rounded-full shadow-md border border-slate-200 z-20 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00418d]"
+        aria-label="Previous slide"
+      >
+        <ChevronLeft className="h-5 w-5 sm:h-6 sm:w-6 text-[#00418d]" />
+      </button>
+      <button
+        type="button"
+        onClick={nextSlide}
+        className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white p-2 rounded-full shadow-md border border-slate-200 z-20 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00418d]"
+        aria-label="Next slide"
+      >
+        <ChevronRight className="h-5 w-5 sm:h-6 sm:w-6 text-[#00418d]" />
+      </button>
+
+      {/* Indicators */}
+      <div className="absolute bottom-4 left-0 right-0 flex justify-center items-center gap-2 z-20">
+        {slides.map((slide, index) => (
+          <button
+            key={slide.id}
+            type="button"
+            onClick={() => goToSlide(index)}
+            className={`h-2.5 rounded-full transition-all motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00418d] ${
+              index === currentSlide
+                ? "bg-[#f73e5d] w-8"
+                : "bg-slate-300 hover:bg-slate-400 w-2.5"
+            }`}
+            aria-label={`Go to slide ${index + 1}: ${slide.title}`}
+            aria-current={index === currentSlide ? "true" : undefined}
+          />
+        ))}
+      </div>
+    </section>
   );
 }

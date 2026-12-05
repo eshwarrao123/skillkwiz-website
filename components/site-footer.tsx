@@ -1,3 +1,6 @@
+import Link from "next/link";
+import SkillKwizLogo from "@/components/skillkwiz-logo";
+
 export default function Footer() {
   return (
     <footer className="bg-[#003b8e] text-white">
@@ -5,6 +8,13 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* About Us Column */}
           <div>
+            <Link
+              href="/"
+              className="inline-block mb-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 rounded-xl"
+              aria-label="SkillKwiz Home"
+            >
+              <SkillKwizLogo size="lg" />
+            </Link>
             <h3 className="text-lg font-semibold mb-4">About Us</h3>
             <p className="text-sm mb-4">
               SkillKwiz is at the forefront of transforming recruitment with
