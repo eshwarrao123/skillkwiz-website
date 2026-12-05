@@ -55,12 +55,6 @@ export default function BlogPage() {
       title: "How Gamification Enhances Learning & Engagement",
     },
     {
-      img: "/images/blogpage/1.png",
-      alt: "Continuous upskilling",
-      tag: "Workplace Growth",
-      title: "Building Future-Ready Teams Through Skill Validation",
-    },
-    {
       img: "/images/blogpage/4.png",
       alt: "Microlearning",
       tag: "Trends to Watch in 2025",
