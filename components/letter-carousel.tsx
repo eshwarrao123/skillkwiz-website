@@ -140,7 +140,7 @@ export default function LetterCarousel() {
                     : "opacity-0 translate-x-full motion-reduce:translate-x-0 z-0 pointer-events-none"
               }`}
             >
-              <div className="flex flex-col h-full max-w-7xl mx-auto pt-20 sm:pt-24 md:pt-28 pb-12 px-12 sm:px-14 md:px-16">
+              <div className="flex flex-col h-full max-w-7xl mx-auto pt-20 sm:pt-24 md:pt-28 pb-12 px-14 sm:px-16 md:px-20">
                 {/* Slide Title */}
                 <div
                   className={`shrink-0 mb-3 sm:mb-4 ${
@@ -177,22 +177,24 @@ export default function LetterCarousel() {
       </div>
 
       {/* Navigation buttons */}
-      <button
-        type="button"
-        onClick={prevSlide}
-        className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white p-2 rounded-full shadow-md border border-slate-200 z-20 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00418d]"
-        aria-label="Previous slide"
-      >
-        <ChevronLeft className="h-5 w-5 sm:h-6 sm:w-6 text-[#00418d]" />
-      </button>
-      <button
-        type="button"
-        onClick={nextSlide}
-        className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white p-2 rounded-full shadow-md border border-slate-200 z-20 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00418d]"
-        aria-label="Next slide"
-      >
-        <ChevronRight className="h-5 w-5 sm:h-6 sm:w-6 text-[#00418d]" />
-      </button>
+      <div className="pointer-events-none absolute inset-0 max-w-7xl mx-auto z-20">
+        <button
+          type="button"
+          onClick={prevSlide}
+          className="pointer-events-auto absolute left-3 sm:left-5 md:left-6 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white p-2 rounded-full shadow-md border border-slate-200 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00418d]"
+          aria-label="Previous slide"
+        >
+          <ChevronLeft className="h-5 w-5 sm:h-6 sm:w-6 text-[#00418d]" />
+        </button>
+        <button
+          type="button"
+          onClick={nextSlide}
+          className="pointer-events-auto absolute right-3 sm:right-5 md:right-6 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white p-2 rounded-full shadow-md border border-slate-200 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00418d]"
+          aria-label="Next slide"
+        >
+          <ChevronRight className="h-5 w-5 sm:h-6 sm:w-6 text-[#00418d]" />
+        </button>
+      </div>
 
       {/* Indicators */}
       <div className="absolute bottom-4 left-0 right-0 flex justify-center items-center gap-2 z-20">
