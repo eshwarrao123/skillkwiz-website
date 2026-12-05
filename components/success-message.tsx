@@ -24,9 +24,13 @@ export default function SuccessMessage({
       </div>
 
       <h2 className="text-3xl font-semibold mb-4">{title}</h2>
-      <p className="text-gray-300 mb-8 max-w-md mx-auto">{message}</p>
+      <p className="text-gray-200 mb-4 max-w-md mx-auto">{message}</p>
+      <p className="text-xs text-blue-200 mb-8 max-w-md mx-auto">
+        Frontend demonstration only: no account or form data was saved to a backend database.
+      </p>
 
       <button
+        type="button"
         onClick={onContinue}
         className="px-10 py-3 rounded-md bg-gradient-to-r from-[#4ECDC4] to-[#2d8a84] text-white hover:opacity-90 font-medium"
       >

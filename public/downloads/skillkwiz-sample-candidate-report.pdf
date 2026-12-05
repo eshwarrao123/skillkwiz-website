@@ -1,0 +1,58 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 2113 >>
+stream
+0 0.255 0.553 rg
+0 712 612 80 re f
+0.969 0.243 0.365 rg
+48 756 178 22 re f
+BT /F2 10 Tf 1 1 1 rg 56 763 Td (DEMO / SAMPLE REPORT) Tj ET
+BT /F2 17 Tf 1 1 1 rg 48 730 Td (SkillKwiz Sample Candidate Assessment Report) Tj ET
+BT /F1 11 Tf 0.2 0.373 0.573 rg 48 684 Td (Fictional Sample Output for Demonstration Purposes Only) Tj ET
+0.82 0.86 0.91 RG 1 w 48 666 m 564 666 l S
+BT /F2 12 Tf 0 0.255 0.553 rg 48 640 Td (1. Candidate Summary \(Fictional Demo Profile\)) Tj ET
+BT /F1 10.5 Tf 0.15 0.15 0.15 rg 48 622 Td (Candidate Name: Alex Morgan \(Fictional Sample\) | Candidate ID: DEMO-SK-2026-014) Tj ET
+BT /F1 10.5 Tf 0.15 0.15 0.15 rg 48 601 Td (Target Role: Senior Full-Stack Engineer | Assessment Center: Bangalore Demo Hub) Tj ET
+BT /F1 10.5 Tf 0.15 0.15 0.15 rg 48 580 Td (Verification Status: DEMO / SAMPLE - Government ID & Biometric Check Simulated) Tj ET
+BT /F2 12 Tf 0 0.255 0.553 rg 48 551 Td (2. Assessed Skills & Sample Percentile Scores) Tj ET
+BT /F1 10.5 Tf 0.15 0.15 0.15 rg 48 533 Td (- C# & .NET Core: 88th Percentile \(Sample Proficiency: Strong\)) Tj ET
+BT /F1 10.5 Tf 0.15 0.15 0.15 rg 48 512 Td (- Java & Object-Oriented Design: 84th Percentile \(Sample Proficiency: Strong\)) Tj ET
+BT /F1 10.5 Tf 0.15 0.15 0.15 rg 48 491 Td (- SQL & Relational Query Optimization: 86th Percentile \(Sample Proficiency: Strong\)) Tj ET
+BT /F1 10.5 Tf 0.15 0.15 0.15 rg 48 470 Td (- Overall Composite Benchmark: 86th Percentile \(DEMO / SAMPLE ONLY\)) Tj ET
+BT /F2 12 Tf 0 0.255 0.553 rg 48 441 Td (3. Examiner & Integrity Notes) Tj ET
+BT /F1 10.5 Tf 0.15 0.15 0.15 rg 48 423 Td (This document is a static sample report generated for SkillKwiz UI demonstration.) Tj ET
+BT /F1 10.5 Tf 0.15 0.15 0.15 rg 48 408 Td (All scores, candidate identifiers, and assessment outcomes shown here are completely) Tj ET
+BT /F1 10.5 Tf 0.15 0.15 0.15 rg 48 393 Td (fictional and do not represent any real individual or live assessment result.) Tj ET
+0.85 0.85 0.85 RG 0.8 w 48 54 m 564 54 l S
+BT /F1 9 Tf 0.45 0.45 0.45 rg 48 38 Td (SkillKwiz Demo Resource - Sample Document Only \(No real candidate or production data\)) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2560
+%%EOF

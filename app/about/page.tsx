@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export default function AboutPage() {
   return (
@@ -26,9 +27,12 @@ export default function AboutPage() {
             Workforce.
           </p>
           <div className="flex justify-center">
-            <button className="bg-[#f73e5d] text-white px-8 py-3 rounded-md font-medium hover:bg-opacity-90 transition-all">
+            <Link
+              href="/#auth-section"
+              className="bg-[#f73e5d] text-white px-8 py-3 rounded-md font-medium hover:bg-opacity-90 transition-all inline-block"
+            >
               Sign Up
-            </button>
+            </Link>
           </div>
         </div>
         <div className="absolute right-0 top-0 h-full w-1/2 opacity-20">

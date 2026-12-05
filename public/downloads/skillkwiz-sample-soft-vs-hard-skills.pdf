@@ -1,0 +1,55 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 1608 >>
+stream
+0 0.255 0.553 rg
+0 712 612 80 re f
+0.969 0.243 0.365 rg
+48 756 178 22 re f
+BT /F2 10 Tf 1 1 1 rg 56 763 Td (DEMO / SAMPLE RESOURCE) Tj ET
+BT /F2 17 Tf 1 1 1 rg 48 730 Td (Soft Skills vs. Hard Skills: What Matters More?) Tj ET
+BT /F1 11 Tf 0.2 0.373 0.573 rg 48 684 Td (The Difference Between Soft and Hard Skills - SkillKwiz Sample Article) Tj ET
+0.82 0.86 0.91 RG 1 w 48 666 m 564 666 l S
+BT /F2 12 Tf 0 0.255 0.553 rg 48 640 Td (Overview \(Sample Resource\)) Tj ET
+BT /F1 10.5 Tf 0.15 0.15 0.15 rg 48 622 Td (High-performing teams balance verifiable technical execution \(hard skills\) with) Tj ET
+BT /F1 10.5 Tf 0.15 0.15 0.15 rg 48 607 Td (clear communication, collaboration, and problem-solving adaptability \(soft skills\).) Tj ET
+BT /F2 12 Tf 0 0.255 0.553 rg 48 578 Td (Key Takeaways) Tj ET
+BT /F1 10.5 Tf 0.15 0.15 0.15 rg 48 560 Td (1. Hard skills establish baseline role readiness and technical accuracy.) Tj ET
+BT /F1 10.5 Tf 0.15 0.15 0.15 rg 48 539 Td (2. Soft skills determine cross-functional velocity, leadership, and team resilience.) Tj ET
+BT /F1 10.5 Tf 0.15 0.15 0.15 rg 48 518 Td (3. Balanced assessments evaluate both dimensions objectively.) Tj ET
+BT /F2 12 Tf 0 0.255 0.553 rg 48 489 Td (Notice) Tj ET
+BT /F1 10.5 Tf 0.15 0.15 0.15 rg 48 471 Td (This downloadable PDF is a DEMO / SAMPLE resource provided for SkillKwiz blog) Tj ET
+BT /F1 10.5 Tf 0.15 0.15 0.15 rg 48 456 Td (download verification.) Tj ET
+0.85 0.85 0.85 RG 0.8 w 48 54 m 564 54 l S
+BT /F1 9 Tf 0.45 0.45 0.45 rg 48 38 Td (SkillKwiz Demo Resource - Sample Document Only \(No real candidate or production data\)) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2055
+%%EOF
