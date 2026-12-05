@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { Play } from "lucide-react";
 
 export default function AboutPage() {
   return (
@@ -48,8 +47,8 @@ export default function AboutPage() {
 
       {/* Features Section */}
       <section className="w-full bg-white py-8">
-        <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-6 auto-rows-min">
-          <div className="group bg-white overflow-hidden hover:bg-[#00418d] transition-all duration-500 p-6 rounded-lg shadow-lg flex flex-col items-center text-center h-[250px] hover:h-[350px]">
+        <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-6 items-stretch">
+          <div className="group bg-white hover:bg-[#00418d] transition-colors duration-300 motion-reduce:transition-none p-6 rounded-lg shadow-lg flex flex-col items-center text-center h-full">
             <Image
               src="/images/aboutpage/eye.gif"
               alt="Eye-if"
@@ -57,21 +56,16 @@ export default function AboutPage() {
               height={200}
               className="w-auto h-auto max-h-32 object-contain mb-4"
             />
-            <h3 className="text-[#272727] font-bold group-hover:text-white transition-colors duration-300">
+            <h3 className="text-[#272727] font-bold group-hover:text-white transition-colors duration-300 motion-reduce:transition-none">
               OUR VISION
             </h3>
-            <p className="opacity-0 group-hover:opacity-100 group-hover:mt-4 transition-opacity duration-500 text-sm text-[#272727] group-hover:text-white text-center">
+            <p className="mt-3 transition-colors duration-300 motion-reduce:transition-none text-sm text-[#272727] group-hover:text-white text-center">
               We envision a future where skill assessments empower companies to
               grow confidently by hiring and developing talent based on data,
               not guesswork.
             </p>
           </div>
-          <div className="group bg-white overflow-hidden hover:bg-[#00418d] transition-all duration-500 p-6 rounded-lg shadow-lg flex flex-col items-center text-center h-[250px] hover:h-[350px]">
-            {/* <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center mb-4 border-2 border-[#00418d]">
-              <div className="w-12 h-12 border-4 border-[#00418d] rounded-full relative">
-                <div className="absolute w-6 h-6 bg-[#c3dfff] rounded-full left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"></div>
-              </div>
-            </div> */}
+          <div className="group bg-white hover:bg-[#00418d] transition-colors duration-300 motion-reduce:transition-none p-6 rounded-lg shadow-lg flex flex-col items-center text-center h-full">
             <Image
               src="/images/aboutpage/mission.gif"
               alt="Eye-if"
@@ -79,34 +73,28 @@ export default function AboutPage() {
               height={200}
               className="w-auto h-auto max-h-32 object-contain mb-4"
             />
-            <h3 className="text-[#272727] font-bold group-hover:text-white transition-colors duration-300">
+            <h3 className="text-[#272727] font-bold group-hover:text-white transition-colors duration-300 motion-reduce:transition-none">
               OUR MISSION
             </h3>
-            <p className="opacity-0 group-hover:opacity-100 group-hover:mt-4 transition-opacity duration-500 text-sm text-[#272727] group-hover:text-white text-center">
+            <p className="mt-3 transition-colors duration-300 motion-reduce:transition-none text-sm text-[#272727] group-hover:text-white text-center">
               We envision a future where skill assessments empower companies to
               grow confidently by hiring and developing talent based on data,
               not guesswork.
             </p>
           </div>
 
-          <div className="group bg-white overflow-hidden hover:bg-[#00418d] transition-all duration-500 p-6 rounded-lg shadow-lg flex flex-col items-center text-center h-[250px] hover:h-[350px]">
-            {/* <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center mb-4 border-2 border-[#00418d]">
-              <div className="w-12 h-12 relative">
-                <div className="absolute w-10 h-10 border-4 border-[#00418d] rounded-full left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"></div>
-                <div className="absolute w-4 h-4 bg-[#c3dfff] rounded-full left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"></div>
-              </div>
-            </div> */}
+          <div className="group bg-white hover:bg-[#00418d] transition-colors duration-300 motion-reduce:transition-none p-6 rounded-lg shadow-lg flex flex-col items-center text-center h-full">
             <Image
               src="/images/aboutpage/purpose.gif"
               alt="Eye-if"
               width={200}
               height={200}
-              className="w-auto h-auto max-h-32 object-contain"
+              className="w-auto h-auto max-h-32 object-contain mb-4"
             />
-            <h3 className="text-[#272727] font-bold group-hover:text-white transition-colors duration-300">
+            <h3 className="text-[#272727] font-bold group-hover:text-white transition-colors duration-300 motion-reduce:transition-none">
               OUR PURPOSE
             </h3>
-            <p className="opacity-0 group-hover:opacity-100 group-hover:mt-4 transition-opacity duration-500 text-sm text-[#272727] group-hover:text-white text-center">
+            <p className="mt-3 transition-colors duration-300 motion-reduce:transition-none text-sm text-[#272727] group-hover:text-white text-center">
               We envision a future where skill assessments empower companies to
               grow confidently by hiring and developing talent based on data,
               not guesswork.
@@ -137,27 +125,27 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="w-full md:w-1/2 flex justify-center gap-4">
+            <div className="w-full md:w-1/2 flex justify-center items-center gap-3 sm:gap-4 py-3">
               <Image
                 src="/images/aboutpage/about_who_we_are-0.png"
                 alt="Team collaboration"
                 height={200}
                 width={100}
-                className="rounded-lg w-auto h-auto animate-float-delay-2"
+                className="rounded-lg w-1/3 max-w-[140px] h-auto object-contain animate-float motion-reduce:animate-none"
               />
               <Image
                 src="/images/aboutpage/about_who_we_are-1.png"
                 alt="Team collaboration"
                 height={200}
                 width={100}
-                className="rounded-lg w-auto h-auto animate-float-delay-1"
+                className="rounded-lg w-1/3 max-w-[140px] h-auto object-contain animate-float-delay-1 motion-reduce:animate-none"
               />
               <Image
                 src="/images/aboutpage/about_who_we_are-2.png"
                 alt="Team collaboration"
                 height={200}
                 width={100}
-                className="rounded-lg w-auto h-auto animate-float-delay-2"
+                className="rounded-lg w-1/3 max-w-[140px] h-auto object-contain animate-float-delay-2 motion-reduce:animate-none"
               />
             </div>
           </div>
@@ -209,10 +197,11 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="relative">
             <video
-              className="w-full h-auto rounded-lg"
+              className="w-full aspect-video rounded-lg bg-black shadow-lg"
               controls
-              preload="none"
-              poster="/images/aboutpage/about_video.png"
+              preload="metadata"
+              playsInline
+              poster="/images/aboutpage/about-video-poster.jpg"
             >
               <source
                 src="/images/aboutpage/about_video.mp4"
@@ -220,11 +209,6 @@ export default function AboutPage() {
               />
               Your browser does not support the video tag.
             </video>
-            {/* <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-20 h-20 bg-[#00418d] rounded-full flex items-center justify-center cursor-pointer hover:bg-opacity-90 transition-all">
-                <Play className="w-10 h-10 text-white ml-1" />
-              </div>
-            </div> */}
           </div>
         </div>
       </section>

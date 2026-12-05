@@ -1,11 +1,19 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import { Star, ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 
+interface Testimonial {
+  id: number;
+  name: string;
+  title: string;
+  quote: string;
+  image: string;
+}
+
 // Testimonial data
-const testimonials = [
+const testimonials: Testimonial[] = [
   {
     id: 1,
     name: "Jennifer Cooper",
@@ -49,186 +57,201 @@ const testimonials = [
 ];
 
 export default function TestimonialsSection() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [visibleTestimonials, setVisibleTestimonials] = useState([]);
-  const intervalRef = useRef(null);
+  const [activeIndex, setActiveIndex] = useState<number>(0);
+  const [prefersReducedMotion, setPrefersReducedMotion] =
+    useState<boolean>(false);
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  // Function to get visible testimonials based on active index
-  const updateVisibleTestimonials = (index) => {
-    const totalTestimonials = testimonials.length;
-
-    // Calculate previous, current and next indices with wrapping
-    const prevIndex = (index - 1 + totalTestimonials) % totalTestimonials;
-    const nextIndex = (index + 1) % totalTestimonials;
-
-    setVisibleTestimonials([
+  const visibleTestimonials = useMemo<Testimonial[]>(() => {
+    const total = testimonials.length;
+    const prevIndex = (activeIndex - 1 + total) % total;
+    const nextIndex = (activeIndex + 1) % total;
+    return [
       testimonials[prevIndex],
-      testimonials[index],
+      testimonials[activeIndex],
       testimonials[nextIndex],
-    ]);
-  };
+    ];
+  }, [activeIndex]);
 
-  // Initialize visible testimonials
-  useEffect(() => {
-    updateVisibleTestimonials(activeIndex);
-
-    // Auto-rotate testimonials
+  const startAutoRotate = useCallback(() => {
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+      intervalRef.current = null;
+    }
+    if (prefersReducedMotion) {
+      return;
+    }
     intervalRef.current = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % testimonials.length);
     }, 5000);
+  }, [prefersReducedMotion]);
 
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePref = () => setPrefersReducedMotion(mediaQuery.matches);
+    updatePref();
+    mediaQuery.addEventListener("change", updatePref);
     return () => {
-      if (intervalRef.current) {
-        clearInterval(intervalRef.current);
-      }
+      mediaQuery.removeEventListener("change", updatePref);
     };
   }, []);
 
-  // Update visible testimonials when active index changes
   useEffect(() => {
-    updateVisibleTestimonials(activeIndex);
-  }, [activeIndex]);
+    startAutoRotate();
+    return () => {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+        intervalRef.current = null;
+      }
+    };
+  }, [startAutoRotate]);
 
-  // Handle navigation
   const goToPrev = () => {
     setActiveIndex(
       (prev) => (prev - 1 + testimonials.length) % testimonials.length
     );
-
-    // Reset interval timer when manually navigating
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
-      intervalRef.current = setInterval(() => {
-        setActiveIndex((prev) => (prev + 1) % testimonials.length);
-      }, 5000);
-    }
+    startAutoRotate();
   };
 
   const goToNext = () => {
     setActiveIndex((prev) => (prev + 1) % testimonials.length);
-
-    // Reset interval timer when manually navigating
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
-      intervalRef.current = setInterval(() => {
-        setActiveIndex((prev) => (prev + 1) % testimonials.length);
-      }, 5000);
-    }
+    startAutoRotate();
   };
 
-  const goToSlide = (index) => {
+  const goToSlide = (index: number) => {
     setActiveIndex(index);
-
-    // Reset interval timer when manually navigating
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
-      intervalRef.current = setInterval(() => {
-        setActiveIndex((prev) => (prev + 1) % testimonials.length);
-      }, 5000);
-    }
+    startAutoRotate();
   };
 
   return (
-    <section className="py-16 bg-white">
-      <div className="max-w-7xl mx-auto px-6">
-        <h2 className="text-3xl font-bold text-center mb-12">
+    <section
+      aria-roledescription="carousel"
+      aria-label="Client Testimonials"
+      className="py-12 md:py-16 bg-white"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <h2 className="text-3xl font-bold text-center mb-10 md:mb-12">
           What Our Clients Say
         </h2>
 
         <div className="relative">
-          {/* Navigation buttons */}
+          {/* Desktop Navigation buttons */}
           <button
+            type="button"
             onClick={goToPrev}
-            className="absolute left-0 top-1/2 -translate-y-1/2 z-30 bg-white rounded-full p-2 shadow-md hover:bg-gray-100 focus:outline-none hidden md:block"
+            className="hidden md:flex items-center justify-center absolute left-0 top-1/2 -translate-y-1/2 z-30 bg-white rounded-full p-2 shadow-md hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00418d]"
             aria-label="Previous testimonial"
           >
             <ChevronLeft className="w-6 h-6 text-[#00418d]" />
           </button>
 
           <button
+            type="button"
             onClick={goToNext}
-            className="absolute right-0 top-1/2 -translate-y-1/2 z-30 bg-white rounded-full p-2 shadow-md hover:bg-gray-100 focus:outline-none hidden md:block"
+            className="hidden md:flex items-center justify-center absolute right-0 top-1/2 -translate-y-1/2 z-30 bg-white rounded-full p-2 shadow-md hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00418d]"
             aria-label="Next testimonial"
           >
             <ChevronRight className="w-6 h-6 text-[#00418d]" />
           </button>
 
           {/* Testimonial carousel */}
-          <div className="flex justify-center items-center gap-4 mb-8 overflow-hidden px-4 h-[400px] md:h-[350px]">
-            {visibleTestimonials.map((testimonial, index) => (
-              <div
-                key={testimonial.id}
-                className={`
-                  bg-[#00418d] rounded-lg text-white transition-all duration-500 flex flex-col justify-start
-                  ${
-                    index === 1
-                      ? "w-full md:w-[50%] h-[350px] p-6 z-20 shadow-lg"
-                      : "w-0 md:w-[25%] h-[250px] p-3 opacity-70 z-10 shadow-md"
-                  }
-                `}
-              >
-                <div className="flex flex-col items-center mb-4">
-                  <div
-                    className={`rounded-full overflow-hidden mb-3 border-2 border-white
-                      ${index === 1 ? "w-20 h-20" : "w-12 h-12"}
-                    `}
-                  >
-                    <Image
-                      src={testimonial.image || "/placeholder.svg"}
-                      alt={testimonial.name}
-                      width={index === 1 ? 80 : 48}
-                      height={index === 1 ? 80 : 48}
-                      className="w-full h-full object-cover"
-                    />
+          <div className="flex justify-center items-center gap-4 mb-6 md:mb-8 overflow-hidden px-1 sm:px-4 md:px-12">
+            {visibleTestimonials.map((testimonial, index) => {
+              const isCenter = index === 1;
+              return (
+                <div
+                  key={`${testimonial.id}-${index}`}
+                  className={`bg-[#00418d] rounded-lg text-white transition-colors duration-300 motion-reduce:transition-none flex flex-col justify-start overflow-hidden ${
+                    isCenter
+                      ? "w-full md:w-[54%] min-h-[300px] md:min-h-[350px] p-6 z-20 shadow-lg"
+                      : "hidden md:flex md:w-[23%] min-h-[260px] p-4 opacity-75 z-10 shadow-md"
+                  }`}
+                >
+                  <div className="flex flex-col items-center mb-4">
+                    <div
+                      className={`rounded-full overflow-hidden mb-3 border-2 border-white shrink-0 ${
+                        isCenter ? "w-20 h-20" : "w-12 h-12"
+                      }`}
+                    >
+                      <Image
+                        src={testimonial.image || "/placeholder.svg"}
+                        alt={testimonial.name}
+                        width={isCenter ? 80 : 48}
+                        height={isCenter ? 80 : 48}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <h3
+                      className={`font-bold text-center ${
+                        isCenter ? "text-lg" : "text-sm"
+                      }`}
+                    >
+                      {testimonial.name}
+                    </h3>
+                    <p
+                      className={`text-center ${
+                        isCenter ? "text-sm" : "text-xs"
+                      } text-gray-200`}
+                    >
+                      {testimonial.title}
+                    </p>
+                    <div className="flex mt-2">
+                      {[...Array(5)].map((_, i) => (
+                        <Star
+                          key={i}
+                          className={`fill-[#f6c648] text-[#f6c648] ${
+                            isCenter ? "w-4 h-4" : "w-3 h-3"
+                          }`}
+                        />
+                      ))}
+                    </div>
                   </div>
-                  <h3
-                    className={`font-bold ${
-                      index === 1 ? "text-lg" : "text-sm"
+                  <p
+                    className={`text-center leading-relaxed ${
+                      isCenter ? "text-sm" : "text-xs line-clamp-4"
                     }`}
                   >
-                    {testimonial.name}
-                  </h3>
-                  <p
-                    className={`${
-                      index === 1 ? "text-sm" : "text-xs"
-                    } text-gray-200`}
-                  >
-                    {testimonial.title}
+                    &ldquo;{testimonial.quote}&rdquo;
                   </p>
-                  <div className="flex mt-2">
-                    {[...Array(5)].map((_, i) => (
-                      <Star
-                        key={i}
-                        className={`fill-[#f6c648] text-[#f6c648] ${
-                          index === 1 ? "w-4 h-4" : "w-3 h-3"
-                        }`}
-                      />
-                    ))}
-                  </div>
                 </div>
-                <p
-                  className={`text-center ${
-                    index === 1 ? "text-sm" : "text-xs"
-                  } ${index !== 1 ? "line-clamp-4" : ""}`}
-                >
-                  "{testimonial.quote}"
-                </p>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
-          {/* Pagination dots */}
-          <div className="flex justify-center space-x-2">
-            {testimonials.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => goToSlide(index)}
-                className={`w-3 h-3 rounded-full transition-colors ${
-                  index === activeIndex ? "bg-[#00418d]" : "bg-gray-300"
-                }`}
-                aria-label={`Go to testimonial ${index + 1}`}
-              ></button>
-            ))}
+          {/* Mobile prev/next + Pagination dots */}
+          <div className="flex items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={goToPrev}
+              className="md:hidden bg-slate-100 hover:bg-slate-200 rounded-full p-2 text-[#00418d] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00418d]"
+              aria-label="Previous testimonial"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+
+            <div className="flex justify-center space-x-2">
+              {testimonials.map((t, index) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => goToSlide(index)}
+                  className={`w-3 h-3 rounded-full transition-colors motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00418d] ${
+                    index === activeIndex ? "bg-[#00418d]" : "bg-gray-300"
+                  }`}
+                  aria-label={`Go to testimonial ${index + 1}: ${t.name}`}
+                  aria-current={index === activeIndex ? "true" : undefined}
+                />
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={goToNext}
+              className="md:hidden bg-slate-100 hover:bg-slate-200 rounded-full p-2 text-[#00418d] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00418d]"
+              aria-label="Next testimonial"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
           </div>
         </div>
       </div>

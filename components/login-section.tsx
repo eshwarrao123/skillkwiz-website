@@ -1,6 +1,16 @@
+"use client"
+
+import { useState } from "react"
 import { Play } from "lucide-react"
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog"
 
 export default function LoginSection() {
+  const [isVideoOpen, setIsVideoOpen] = useState(false)
   return (
     <section className="py-16 bg-[#000c2a]">
       <div className="max-w-5xl mx-auto px-6">
@@ -64,9 +74,14 @@ export default function LoginSection() {
 
                 {/* Play button */}
                 <div className="flex justify-center">
-                  <div className="w-16 h-16 rounded-full bg-gray-200 flex items-center justify-center cursor-pointer hover:bg-gray-300 transition-colors">
+                  <button
+                    type="button"
+                    onClick={() => setIsVideoOpen(true)}
+                    aria-label="Play SkillKwiz overview video"
+                    className="w-16 h-16 rounded-full bg-gray-200 flex items-center justify-center cursor-pointer hover:bg-gray-300 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00418d]"
+                  >
                     <Play className="w-8 h-8 text-gray-700 ml-1" />
-                  </div>
+                  </button>
                 </div>
               </div>
 
@@ -245,6 +260,26 @@ export default function LoginSection() {
           </div>
         </div>
       </div>
+
+      <Dialog open={isVideoOpen} onOpenChange={setIsVideoOpen}>
+        <DialogContent className="max-w-3xl p-4 sm:p-6">
+          <DialogHeader>
+            <DialogTitle className="text-[#00418d]">
+              SkillKwiz Overview
+            </DialogTitle>
+          </DialogHeader>
+          <video
+            className="w-full aspect-video rounded-lg bg-black"
+            controls
+            preload="metadata"
+            playsInline
+            poster="/images/aboutpage/about-video-poster.jpg"
+          >
+            <source src="/images/aboutpage/about_video.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </DialogContent>
+      </Dialog>
     </section>
   )
 }
